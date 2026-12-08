@@ -58,6 +58,7 @@ render_with_liquid: false
 		* [ ] analyze `braun` user privilege on Bloodhound
 		* [ ] `DCSync` attack via brain user tool used `impacket-dacledit`
 		* [ ] Shell as Admin on DC
+
 ---
 ## Pre-Hacking Documentation
 
