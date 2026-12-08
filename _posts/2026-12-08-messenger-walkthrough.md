@@ -1,8 +1,10 @@
 ---
-title: Messenegr Walkthrough
-date: 2026-12-08 12:00:00 +0000
-categories: Active Directory
+title: Messenger Walkthrough
+date: 2026-12-08 00:00:00 +0000
+categories: [Active Directory]
 tags: [Windows, Privilege Escalation, DLL hijacking, Bloodhound]
+media_subpath: /assets/img/messenger-walkthrough/
+render_with_liquid: false
 ---
 
 ![alt text](image.png)
