@@ -7,7 +7,6 @@ media_subpath: /assets/img/orion-walkthrough/
 render_with_liquid: false
 ---
 
-Post content in Markdown.
 # Enumeration
 
 # Nmap Output
