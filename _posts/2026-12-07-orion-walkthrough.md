@@ -2,7 +2,7 @@
 title: Orion Walkthrough
 description: "Orion lab walkthrough: SMB enumeration, NTLM relay, Kerberoasting and Bloodhound analysis to move from an IT workstation to the domain controller."
 date: 2026-12-07 12:00:00 +0000
-categories: [Active Directory Hacking, Windows Hacking]
+categories: [Active Directory, Windows Hacking]
 tags: [AD, Windows, Credential Harvesting, Password Spraying]
 media_subpath: /assets/img/orion-walkthrough/
 render_with_liquid: false
