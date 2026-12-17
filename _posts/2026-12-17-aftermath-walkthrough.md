@@ -1,6 +1,6 @@
 ---
 title: Aftermath Walkthrough - Hacksmarter
-date: 2026-12-17 07:46:00 +0000
+date: 2026-12-17 07:46:00 +0530
 categories: [Linux]
 tags: [Linux, Linux Privilege Escalation, Credential Harvesting]
 media_subpath: /assets/img/aftermath-walkthrough/
@@ -15,31 +15,31 @@ Two files. Names and password. Both are wordlist files.
 
 ## Machine Specific Summary
 
-* [] Nmap the Target using rustscan.
-* [] Enumeration
-    * [] HTTP web application
-        * [] Found Roundcube running.
-        * [] No Credential Found.
-        * [] No SNMP port was running.
-    * [] SMTP was running
-        * [] With the help of smtp-user-enum found 2 users maria and kali, here we used names.txt file provided by the platform.
-        * [] Password access nowhere to found.
-    * [] Now we don't know how to find password for both users.
-        * [] We searched the web and found `cubespraying` repo, that helps decode the password for maria. ![CubeSpraying](https://github.com/robotshell/cubeSpraying).
-    * [] Roundcube
-        * [] Login as Maria.
-        * [] Found the first flag.
-        * [] Enumerated the version 1.5.9.
-        * [] Found a Public exploit. ![Public Exploit](https://github.com/fearsoff-org/CVE-2025-49113).
-* [] Initial Access
-    * [] Took access via reverse by using public exploit.
-    * [] Login as www-data.
-        * [] `sudo -l` to find apt-get has NOPASSWD right.
-        * [] Gtfobins to find privilege escalation steps.
-* [] Root Access
-    * [] Escate using `apt-get`.
-    * [] Login as root.
-    * [] Grab all flags.
+* [ ] Nmap the Target using rustscan.
+* [ ] Enumeration
+    * [ ] HTTP web application
+        * [ ] Found Roundcube running.
+        * [ ] No Credential Found.
+        * [ ] No SNMP port was running.
+    * [ ] SMTP was running
+        * [ ] With the help of smtp-user-enum found 2 users maria and kali, here we used names.txt file provided by the platform.
+        * [ ] Password access nowhere to found.
+    * [ ] Now we don't know how to find password for both users.
+        * [ ] We searched the web and found `cubespraying` repo, that helps decode the password for maria. [CubeSpraying](https://github.com/robotshell/cubeSpraying).
+    * [ ] Roundcube
+        * [ ] Login as Maria.
+        * [ ] Found the first flag.
+        * [ ] Enumerated the version 1.5.9.
+        * [ ] Found a Public exploit. [Public Exploit](https://github.com/fearsoff-org/CVE-2025-49113).
+* [ ] Initial Access
+    * [ ] Took access via reverse by using public exploit.
+    * [ ] Login as www-data.
+        * [ ] `sudo -l` to find apt-get has NOPASSWD right.
+        * [ ] Gtfobins to find privilege escalation steps.
+* [ ] Root Access
+    * [ ] Escate using `apt-get`.
+    * [ ] Login as root.
+    * [ ] Grab all flags.
 
 ## Enumeration
 ### Nmap Output 
