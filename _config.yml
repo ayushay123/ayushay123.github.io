@@ -16,20 +16,25 @@ timezone:
 
 title: "Ayush's Blog" # the main title
 
-tagline: Notes and writing # it will display as the subtitle
+tagline: Pentesting walkthroughs and notes # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  A personal blog by Ayush Kumar.
+  Penetration testing walkthroughs by Ayush Kumar: Active Directory attacks, Windows and Linux privilege escalation, with step-by-step screenshots.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
 url: "https://ayushay123.github.io"
 
+# Default author, used in the structured data (JSON-LD) of every post
+author: Ayush Kumar
+
 github:
   username: ayushay123 # change to your GitHub username
 
-twitter:
-  username: # change to your Twitter username
+# An empty `twitter:` block makes the SEO tag emit a bogus `twitter:site="@"`, so keep it
+# commented out until you have a handle.
+# twitter:
+#   username: your_twitter_username
 
 social:
   # Change to your full name.
@@ -103,7 +108,7 @@ avatar: /assets/img/avatar.webp
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
-social_preview_image: # string, local or CORS resources
+social_preview_image: /assets/img/social-preview.jpg # string, local or CORS resources
 
 # boolean type, the global switch for TOC in posts.
 toc: true

@@ -1,5 +1,6 @@
 ---
 title: Aftermath Walkthrough - Hacksmarter
+description: "Aftermath Hacksmarter walkthrough (Linux): SMTP user enumeration, a Roundcube exploit for a www-data shell, then root through sudo apt-get."
 date: 2026-12-17 07:46:00 +0530
 categories: [Linux]
 tags: [Linux, Linux Privilege Escalation, Credential Harvesting]
@@ -11,7 +12,7 @@ render_with_liquid: false
 
 Two files. Names and password. Both are wordlist files.
 
-![alt text](image-24.png)
+![We were given with - Aftermath walkthrough, screenshot 1](image-24.png){: width="1219" height="357" }
 
 ## Machine Specific Summary
 
@@ -128,19 +129,19 @@ OS and Service detection performed. Please report any incorrect results at https
 
 ### HTTP Port 80
 
-![alt text](image.png)
+![HTTP Port 80 - Aftermath walkthrough, screenshot 2](image.png){: width="1920" height="1002" }
 
 #### Fuzzing
 
-![alt text](image-1.png)
+![Fuzzing - Aftermath walkthrough, screenshot 3](image-1.png){: width="963" height="692" }
 
 #### Password Brute Forcing (Failed Because CSRF token is implemented)
 
-![alt text](image-2.png)
+![Password Brute Forcing (Failed Because CSRF token is implemented) - Aftermath walkthrough, screenshot 4](image-2.png){: width="967" height="605" }
 
 #### SMTP User Enum to find users.
 
-![alt text](image-3.png)
+![SMTP User Enum to find users - Aftermath walkthrough, screenshot 5](image-3.png){: width="763" height="477" }
 
 Two Users Confirmed maria & kali
 
@@ -150,74 +151,74 @@ Two Users Confirmed maria & kali
 
 All the option are triggering a Dictionary Attack approach.
 
-![alt text](image-4.png)
+![What we have to operate now - Aftermath walkthrough, screenshot 6](image-4.png){: width="1896" height="869" }
 
 Found Valid Credentials:
 
-![alt text](image-5.png)
+![What we have to operate now - Aftermath walkthrough, screenshot 7](image-5.png){: width="955" height="538" }
 
 ### Login as Maria in Roundcube
 
-![alt text](image-6.png)
+![Login as Maria in Roundcube - Aftermath walkthrough, screenshot 8](image-6.png){: width="1920" height="649" }
 
 #### Enumerating Roundcube to initial Access
 
 Found `Roundcube Webmail 1.5.9`
 
-![alt text](image-7.png)
+![Enumerating Roundcube to initial Access - Aftermath walkthrough, screenshot 9](image-7.png){: width="1920" height="853" }
 
 ## Intial Access (Login as WWW-Data)
 
-![alt text](image-10.png)
+![Intial Access (Login as WWW-Data) - Aftermath walkthrough, screenshot 10](image-10.png){: width="1920" height="1020" }
 
-![alt text](image-8.png)
+![Intial Access (Login as WWW-Data) - Aftermath walkthrough, screenshot 11](image-8.png){: width="962" height="556" }
 
-![alt text](image-9.png)
+![Intial Access (Login as WWW-Data) - Aftermath walkthrough, screenshot 12](image-9.png){: width="959" height="305" }
 
 No permission to maria and kali user.
 
-![alt text](image-11.png)
+![Intial Access (Login as WWW-Data) - Aftermath walkthrough, screenshot 13](image-11.png){: width="524" height="170" }
 
 Since we don't have much options left let's try to harvest credentials.
 
-![alt text](image-12.png)
+![Intial Access (Login as WWW-Data) - Aftermath walkthrough, screenshot 14](image-12.png){: width="875" height="577" }
 
 Let's check the if it is a password or a hash.
 
-![alt text](image-13.png)
+![Intial Access (Login as WWW-Data) - Aftermath walkthrough, screenshot 15](image-13.png){: width="955" height="334" }
 
 Ok it is a password.
 
-![alt text](image-14.png)
+![Intial Access (Login as WWW-Data) - Aftermath walkthrough, screenshot 16](image-14.png){: width="781" height="238" }
 
 ### Enumerating Maria Password from MySQL DB (Roundcubemail)
 
-![alt text](image-17.png)
+![Enumerating Maria Password from MySQL DB (Roundcubemail) - Aftermath walkthrough, screenshot 17](image-17.png){: width="959" height="333" }
 
-![alt text](image-16.png)
+![Enumerating Maria Password from MySQL DB (Roundcubemail) - Aftermath walkthrough, screenshot 18](image-16.png){: width="830" height="456" }
 
-![alt text](image-15.png)
+![Enumerating Maria Password from MySQL DB (Roundcubemail) - Aftermath walkthrough, screenshot 19](image-15.png){: width="945" height="248" }
 
 Found Hash of maria turns out to be Clent hash, this gives me an idea if the password of maria works here also.
 
-![alt text](image-18.png)
+![Enumerating Maria Password from MySQL DB (Roundcubemail) - Aftermath walkthrough, screenshot 20](image-18.png){: width="902" height="499" }
 
 And we got the login as Maria.
 
-![alt text](image-19.png)
+![Enumerating Maria Password from MySQL DB (Roundcubemail) - Aftermath walkthrough, screenshot 21](image-19.png){: width="610" height="78" }
 
 Found the First Flag.
 
-![alt text](image-20.png)
+![Enumerating Maria Password from MySQL DB (Roundcubemail) - Aftermath walkthrough, screenshot 22](image-20.png){: width="920" height="543" }
 
 Dumb me, classic ragebaiting
 
-![alt text](image-21.png)
+![Enumerating Maria Password from MySQL DB (Roundcubemail) - Aftermath walkthrough, screenshot 23](image-21.png){: width="931" height="177" }
 
 ## Login as root
 
-![alt text](image-22.png)
+![Login as root - Aftermath walkthrough, screenshot 24](image-22.png){: width="945" height="105" }
 
 ## Found all flags
 
-![alt text](image-23.png)
+![Found all flags - Aftermath walkthrough, screenshot 25](image-23.png){: width="956" height="959" }
