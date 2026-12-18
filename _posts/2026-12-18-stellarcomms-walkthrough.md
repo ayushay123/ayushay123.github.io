@@ -36,10 +36,10 @@ render_with_liquid: false
     * [ ] Found `astro.researcher` has `WriteDacl` privilege over `Eng.Payload` user.
         * [ ] We use Linux Impacket tool that Grant us Full Control, with the help of dacledit of impacket attackers can successfully modify the DACL.
         * [ ] After This forced Password change the `eng.payload` user because `targettedkerberoast` failed.
-    * `eng.payload` has `ReadGMSAPassword` access over `SATLINK-SERVICE$` Computer/device.
+    * [ ] `eng.payload` has `ReadGMSAPassword` access over `SATLINK-SERVICE$` Computer/device.
         * [ ] using `nxc` ldap --gmsa flag we got `SATLINK-SERVICE$` NTLM hash.
     * [ ] `SATLINK-SERVICE$` has `GetChangesAll` access over DC.
-        * Dump all credentials via `impacket-secretsdump`.
+        * [ ] Dump all credentials via `impacket-secretsdump`.
     * [ ] Shell as Administrator via evil-winrm.
         * [ ] Found Root.txt.
 
