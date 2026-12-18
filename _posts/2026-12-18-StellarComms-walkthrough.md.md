@@ -1,6 +1,6 @@
 ---
-title: Steller Walkthrough
-description: "StellerComms lab walkthrough"
+title: StellarComms Walkthrough
+description: "StellarComms lab walkthrough"
 date: 2026-12-07 12:00:00 +0000
 categories: [Active Directory Hacking, Windows Hacking]
 tags: [AD, Windows, Credential Harvesting, Password Spraying, Stellar Logs, ]
@@ -10,6 +10,38 @@ render_with_liquid: false
 
 ## Machine Specific Summary
 
+* [] Nmap the Target
+* [] Enumeration
+    * [] FTP
+        * [] Dump all data into our Local Machine.
+        * [] Here we found Default password for `junior.analyst`.
+    * [] SMB
+        * [] Found `junior.analyst` credential were correct.
+            * [] Bloodhound data Exfilteration
+            * [] Export all users from Domain.
+            * [] Performed `AsRepRoastng` and `Kerberaosting` but failed.
+    * [] HTTP
+        * [] Web application running serves no purpose.
+    * [] Bloodhound
+        * [] `Junior.Analyst` had WriteOwner access over `StellarOps-Control` group.
+            * [] Became owner of the Group.
+            * [] Added `junior.analyst` to the group.
+        * [] Found out that `StellarOps-Control` group members has `ForcedPasswordChange` access over `ops.controller`.
+            * [] Changed the `ops.controller` passowrd.
+* [] Initial Access
+    * [] Got Winrm Access via `ops.controller` user.
+* [] Privilege Escalation to Administrator
+    * [] Found Password by using Stealer Logs technique using the tool. ![Firepwd](https://github.com/lclevy/firepwd)
+        * [] Credentials found = `astro.researcher`.
+    * [] Found `astro.researcher` has `WriteDacl` privilege over `Eng.Payload` user.
+        * [] We use Linux Impacket tool that Grant us Full Control, with the help of dacledit of impacket attackers can successfully modify the DACL.
+        * [] After This forced Password change the `eng.payload` user because `targettedkerberoast` failed.
+    * `eng.payload` has `ReadGMSAPassword` access over `SATLINK-SERVICE$` Computer/device.
+        * [] using `nxc` ldap --gmsa flag we got `SATLINK-SERVICE$` NTLM hash.
+    * []  `SATLINK-SERVICE$` has `GetChangesAll` access over DC.
+        * Dump all credentials via `impacket-secretsdump`.
+    * [] Shell as Administrator via evil-winrm.
+        * [] Found Root.txt.
 ---
 
 ## We are given with.
@@ -220,9 +252,7 @@ impacket-owneredit -action write -new-owner 'junior.analyst' -target-dn 'CN=STEL
 ![alt text](image-12.png)
 
 ```
-impacket-dacledit -action 'write' -rights 'WriteMembers' -principal 'junior.analyst' -target-dn 'CN=STELLAROPS-CONTROL,CN=USERS,DC=STELLARCOMMS,DC=LOCAL' Adding ourself as a member of the group
-
-![alt text](image-14.png)'stellarcomms.local'/'junior.analyst':'Galaxy123!' -dc-ip 10.1.126.28
+impacket-dacledit -action 'write' -rights 'WriteMembers' -principal 'junior.analyst' -target-dn 'CN=STELLAROPS-CONTROL,CN=USERS,DC=STELLARCOMMS,DC=LOCAL' 'stellarcomms.local'/'junior.analyst':'Galaxy123!' -dc-ip 10.1.126.28
 ```
 
 ![alt text](image-13.png)
