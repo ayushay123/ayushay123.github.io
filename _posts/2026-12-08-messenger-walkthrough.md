@@ -36,15 +36,15 @@ render_with_liquid: false
 * [ ] Exfilterate AD data using bloodhound-python
 * [ ] Analyse bloodhound users permission and other privileges.
 * [ ] Using Kerbrute.
-* [x] ASRep Roasting and Cracking Hash
-* [x] Kerberoasting and Cracking Hash
+* [ ] ASRep Roasting and Cracking Hash
+* [ ] Kerberoasting and Cracking Hash
 * [ ] Analyse Bloodhound and Adding user (svc_backup) to File Management Groups
 * [ ] Checking `svc_backup` privileges on all IPs
 * [ ] Go for FILESRV01 and take access or enumerate smb shares to find something meaningful.
 	* [ ] Smbclient access over FILESRV01
 	* [ ] DEV & HR Share Enumeration
-	* [x] NTLM Relay Attack
-	* [x] NTLM Theft Attack
+	* [ ] NTLM Relay Attack
+	* [ ] NTLM Theft Attack
 	* [ ] Share Enumeration
 	* [ ] Password spraying
 	* [ ] Use `runasc` to login as `svc_backup`
@@ -52,13 +52,13 @@ render_with_liquid: false
 	* [ ] Impacket-Secretdump to get Administrator hashes.
 * [ ] Go to MSGSRV01
 	* [ ] Shell as Moeka
-	* [ ] Privilege Escalation
-		* [ ] Output Messenger Server
-		* [ ] Enumerate Output Messenger Server port numbers, services etc
-		* [ ] Port forwarding via `ligolo`
-		* [ ] analyze `braun` user privilege on Bloodhound
-		* [ ] `DCSync` attack via brain user tool used `impacket-dacledit`
-		* [ ] Shell as Admin on DC
+* [ ] Privilege Escalation
+	* [ ] Output Messenger Server
+	* [ ] Enumerate Output Messenger Server port numbers, services etc
+	* [ ] Port forwarding via `ligolo`
+	* [ ] analyze `braun` user privilege on Bloodhound
+	* [ ] `DCSync` attack via brain user tool used `impacket-dacledit`
+	* [ ] Shell as Admin on DC
 
 ---
 ## Pre-Hacking Documentation
