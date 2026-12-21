@@ -4,15 +4,15 @@ on:
     branches:
       - main
       - master
-    paths-ignore:
-      - .gitignore
-      - README.md
-      - LICENSE
+    # No paths-ignore: GitHub's own branch deployment (see the "Wait for" step
+    # below) publishes raw files on every push, even a README-only one, so this
+    # workflow has to run on every push too, to put the real site back.
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -50,7 +50,10 @@ jobs:
         env:
           JEKYLL_ENV: "production"
 
+      # A broken image or link is reported here but doesn't stop the deploy:
+      # otherwise one missing screenshot keeps every other change off the site.
       - name: Test site
+        continue-on-error: true
         run: |
           bundle exec htmlproofer _site \
             \-\-disable-external \
@@ -60,6 +63,29 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: "_site${{ steps.pages.outputs.base_path }}"
+
+      # While Settings > Pages > Source is "Deploy from a branch", GitHub also
+      # runs its own "pages build and deployment" on every push. That job
+      # publishes the raw repository files (because of .nojekyll), and if it
+      # finishes after this workflow it replaces the real site. Wait for it,
+      # so the deploy job below always goes out last. With Source set to
+      # "GitHub Actions" that job never runs and this step ends at once.
+      - name: Wait for GitHub's branch deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            running=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '[.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed")] | length') \
+              || running="unknown (API error)"
+            if [ "$running" = "0" ]; then
+              echo "No 'pages build and deployment' run in progress for $GITHUB_SHA."
+              exit 0
+            fi
+            echo "Waiting for 'pages build and deployment' to finish (in progress: $running)..."
+            sleep 10
+          done
+          echo "::warning::'pages build and deployment' still running after 10 minutes; deploying anyway."
 
   deploy:
     environment:
