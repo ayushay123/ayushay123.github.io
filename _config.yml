@@ -165,6 +165,11 @@ pwa:
 
 paginate: 10
 
+# Publish posts even when their date is later than the moment the site is built.
+# The site is only rebuilt on a push, so a post dated later today would
+# otherwise stay hidden until some later push.
+future: true
+
 # The base URL of your site
 baseurl: ""
 
