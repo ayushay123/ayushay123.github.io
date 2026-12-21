@@ -3,7 +3,7 @@ title: Induction Walkthrough
 description: "Induction lab walkthrough"
 date: 2026-12-21 12:00:00 +0000
 categories: [Windows Hacking]
-tags: [Web Enumeration, Windows, Credential Harvesting, Password Spraying]
+tags: [Web Enumeration, Windows, Credential Harvesting, Password Spraying, Privilege Escalation]
 media_subpath: /assets/img/induction-walkthrough/
 render_with_liquid: false
 ---
