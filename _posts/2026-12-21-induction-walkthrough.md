@@ -1,7 +1,7 @@
 ---
 title: Induction Walkthrough
-description: "Induction lab walkthrough"
-date: 2026-12-21 12:00:00 +0000
+description: "Induction lab walkthrough: anonymous SMB share, LFI in the log viewer, credentials from backup.ps1 for a reverse shell, then DLL hijacking on tapisrv and PrintSpoofer to SYSTEM."
+date: 2026-12-21 00:00:00 +0000
 categories: [Windows Hacking]
 tags: [Web Enumeration, Windows, Credential Harvesting, Password Spraying, Privilege Escalation]
 media_subpath: /assets/img/induction-walkthrough/
@@ -10,29 +10,29 @@ render_with_liquid: false
 
 ## Machine Specific Summary Checklist
 
-* [] Nmap the target
-* [] Enumeration
-    * [] HTTP
-        * [] `Homepage`, `Running logs` and `login script` (login page).
-    * [] SMB
-        * [] There is a share which we have `read` access as a `anonymous` user. Dump all data on local macine.
-        * [] Found `user=admin`, `pass=Welcome1!`. But didn't work on the application.
-        * [] `app.py` contains MD5 hash, which is uncrackable.
-    * [] RDP
-        * [] Nothing here, as this is an independent.
-* [] Initial Access
-    * [] Found LFI on the `Running logs` function.
-        * [] Printed `win.ini` file to confirm LFI.
-    * [] Found User = Fyodor, becaus esmb share name is very unconventional.
-        * [] In the `backup.ps1` file admin password disclosed.
-    * [] Login as admin -> Starting my local smbserver using `impacket` and crafted a malicious payload to send data over the victim , so that it runs and gives us Reverse shell as Fyodor user.
-* [] Admin Access
-    * [] Ran PrivescCheck on the victim machine.
-    * [] Found `Privilege Escalation` via DLL Hijacking on `tapisrv`. Enumeration reveal that current user can start/stop the tapisrv.
-    * [] Shell as `NtAuthority\Network services`.
-        * [] `whoami /all` reveals `SeImpersonatePrivilege` is enabled.
-        * [] Exported `Printspoofer` and malicious `.exe` file to the shell.
-    * [] Shell as `NtAuthority\System`.
+* [ ] Nmap the target
+* [ ] Enumeration
+    * [ ] HTTP
+        * [ ] `Homepage`, `Running logs` and `login script` (login page).
+    * [ ] SMB
+        * [ ] There is a share which we have `read` access as a `anonymous` user. Dump all data on local macine.
+        * [ ] Found `user=admin`, `pass=Welcome1!`. But didn't work on the application.
+        * [ ] `app.py` contains MD5 hash, which is uncrackable.
+    * [ ] RDP
+        * [ ] Nothing here, as this is an independent.
+* [ ] Initial Access
+    * [ ] Found LFI on the `Running logs` function.
+        * [ ] Printed `win.ini` file to confirm LFI.
+    * [ ] Found User = Fyodor, becaus esmb share name is very unconventional.
+        * [ ] In the `backup.ps1` file admin password disclosed.
+    * [ ] Login as admin -> Starting my local smbserver using `impacket` and crafted a malicious payload to send data over the victim , so that it runs and gives us Reverse shell as Fyodor user.
+* [ ] Admin Access
+    * [ ] Ran PrivescCheck on the victim machine.
+    * [ ] Found `Privilege Escalation` via DLL Hijacking on `tapisrv`. Enumeration reveal that current user can start/stop the tapisrv.
+    * [ ] Shell as `NtAuthority\Network services`.
+        * [ ] `whoami /all` reveals `SeImpersonatePrivilege` is enabled.
+        * [ ] Exported `Printspoofer` and malicious `.exe` file to the shell.
+    * [ ] Shell as `NtAuthority\System`.
 
 ## Enumeration
 
@@ -146,17 +146,17 @@ OS and Service detection performed. Please report any incorrect results at https
 
 Homepage - `http://10.0.28.183/`
 
-![alt text](image.png)
+![HTTP Enumeration - Induction walkthrough, screenshot 1](image.png){: width="1920" height="607" }
 
 Logs Page - `http://10.0.28.183/logs?file=app.log`
 
-![alt text](image-1.png)
+![HTTP Enumeration - Induction walkthrough, screenshot 2](image-1.png){: width="1920" height="695" }
 
 Login Page - `http://10.0.28.183/login`
 
-* [] Here SQL injection and any other auth bypass gailed
+* [ ] Here SQL injection and any other auth bypass gailed
 
-![alt text](image-2.png)
+![HTTP Enumeration - Induction walkthrough, screenshot 3](image-2.png){: width="1919" height="642" }
 
 #### SMB Enumeration
 
@@ -166,7 +166,7 @@ Very unconventional name for a SMB share. READ access so no luck trying NTLM rel
 nxc smb 10.0.28.183 -u 'Guest' -p '' --shares
 ```
 
-![alt text](image-3.png)
+![SMB Enumeration - Induction walkthrough, screenshot 4](image-3.png){: width="941" height="258" }
 
 Accessing the share via smbclient and dumping it our local system.
 
@@ -174,11 +174,11 @@ Accessing the share via smbclient and dumping it our local system.
 smbclient //10.0.28.183/fyodor_documents_backup
 ```
 
-![alt text](image-4.png)
+![SMB Enumeration - Induction walkthrough, screenshot 5](image-4.png){: width="922" height="387" }
 
 #### RDP ENumeration (Found Nothing)
 
-![alt text](image-5.png)
+![RDP ENumeration (Found Nothing) - Induction walkthrough, screenshot 6](image-5.png){: width="940" height="122" }
 
 ## Initial Access
 
@@ -186,39 +186,39 @@ smbclient //10.0.28.183/fyodor_documents_backup
 
 #### Found Possible Working credentials.
 
-![alt text](image-6.png)
+![Found Possible Working credentials - Induction walkthrough, screenshot 7](image-6.png){: width="790" height="569" }
 
 #### Didn't work
 
-![alt text](image-7.png)
+![Didn't work - Induction walkthrough, screenshot 8](image-7.png){: width="1623" height="699" }
 
 #### Found MD5 hash - this might be a probable password to continue.
 
-![alt text](image-8.png)
+![Found MD5 hash - Induction walkthrough, screenshot 9](image-8.png){: width="788" height="349" }
 
 #### Didn't work
 
-![alt text](image-9.png)
+![Didn't work - Induction walkthrough, screenshot 10](image-9.png){: width="1520" height="696" }
 
 ### We might have found possible LFI.
 
-![alt text](image-10.png)
+![We might have found possible LFI - Induction walkthrough, screenshot 11](image-10.png){: width="463" height="185" }
 
 #### Let's try execute our payload here.
 
-![alt text](image-11.png)
+![Let's try execute our payload here - Induction walkthrough, screenshot 12](image-11.png){: width="1623" height="616" }
 
 #### Since we know it is a windows lab, we try to print content on `win.ini` which is located on `C:\Windows\win.ini`.
 
 And here we have it. LFI was successful.
 
-![alt text](image-12.png)
+![Since we know it is a windows lab - Induction walkthrough, screenshot 13](image-12.png){: width="1686" height="584" }
 
 ### Ok but this is my DEAD END because i don't know what to search for because i don't know which user has the app.py file, we can try looking in inetpub.
 
 Didn't work
 
-![alt text](image-13.png)
+![Ok but this is my DEAD END - Induction walkthrough, screenshot 14](image-13.png){: width="1491" height="431" }
 
 #### Let's analyze the smb share name - `fyodor_documents_backup`.
 
@@ -234,90 +234,90 @@ Lets create out own probability.
 or
 `C:\Users\Fyodor\Documents\backup.ps1` - Worked
 
-![alt text](image-14.png)
+![Let's analyze the smb share name - fyodor_documents_backup - Induction walkthrough, screenshot 15](image-14.png){: width="1584" height="475" }
 
-![alt text](image-15.png)
+![Let's analyze the smb share name - fyodor_documents_backup - Induction walkthrough, screenshot 16](image-15.png){: width="1631" height="814" }
 
 ### Logged in as admin to run script.
 
-![alt text](image-16.png)
+![Logged in as admin to run script - Induction walkthrough, screenshot 17](image-16.png){: width="1920" height="641" }
 
 #### Let's run our malicous .ps1 file.
 
 Create our malicous payload in .ps1 file as this will run .ps1 file.
 
-![alt text](image-18.png)
+![Let's run our malicous .ps1 file - Induction walkthrough, screenshot 18](image-18.png){: width="1099" height="904" }
 
-![alt text](image-17.png)
+![Let's run our malicous .ps1 file - Induction walkthrough, screenshot 19](image-17.png){: width="943" height="326" }
 
 Now we will start our Penelope reciever.
 
-![alt text](image-19.png)
+![Let's run our malicous .ps1 file - Induction walkthrough, screenshot 20](image-19.png){: width="930" height="139" }
 
 ### Shell as fyodor.
 
-![alt text](image-20.png)
+![Shell as fyodor - Induction walkthrough, screenshot 21](image-20.png){: width="1640" height="576" }
 
-![alt text](image-21.png)
+![Shell as fyodor - Induction walkthrough, screenshot 22](image-21.png){: width="943" height="271" }
 
 ## Privilege Escalation to Administrator Access
 
 #### Ran Privesccheck on the system
 
-![alt text](image-22.png)
+![Ran Privesccheck on the system - Induction walkthrough, screenshot 23](image-22.png){: width="762" height="161" }
 
-![alt text](image-25.png)
+![Ran Privesccheck on the system - Induction walkthrough, screenshot 24](image-25.png){: width="915" height="256" }
 
-![alt text](image-24.png)
+![Ran Privesccheck on the system - Induction walkthrough, screenshot 25](image-24.png){: width="758" height="324" }
 
 #### Privilege Escalation
 
-![alt text](image-23.png)
+![Privilege Escalation - Induction walkthrough, screenshot 26](image-23.png){: width="849" height="386" }
 
-![alt text](image-26.png)
+![Privilege Escalation - Induction walkthrough, screenshot 27](image-26.png){: width="848" height="288" }
 
-![alt text](image-28.png)
+![Privilege Escalation - Induction walkthrough, screenshot 28](image-28.png){: width="1118" height="908" }
 
-![alt text](image-27.png)
+![Privilege Escalation - Induction walkthrough, screenshot 29](image-27.png){: width="950" height="323" }
 
-![alt text](image-29.png)
+![Privilege Escalation - Induction walkthrough, screenshot 30](image-29.png){: width="948" height="151" }
 
-![alt text](image-31.png)
+![Privilege Escalation - Induction walkthrough, screenshot 31](image-31.png){: width="776" height="216" }
 
-![alt text](image-30.png)
+![Privilege Escalation - Induction walkthrough, screenshot 32](image-30.png){: width="946" height="328" }
 
-![alt text](image-33.png)
+![Privilege Escalation - Induction walkthrough, screenshot 33](image-33.png){: width="821" height="134" }
 
-![alt text](image-32.png)
+![Privilege Escalation - Induction walkthrough, screenshot 34](image-32.png){: width="951" height="284" }
 
-![alt text](image-34.png)
+![Privilege Escalation - Induction walkthrough, screenshot 35](image-34.png){: width="948" height="317" }
 
 #### `nt authority\network service` to `nt authority\system`
 
 `SeImpersonatePrivilege` Enabled
 
-![alt text](image-35.png)
+![nt authority\network service to nt authority\system - Induction walkthrough, screenshot 36](image-35.png){: width="748" height="308" }
 
 Escalating to Nt Authority\system
 
-![alt text](image-37.png)
+![nt authority\network service to nt authority\system - Induction walkthrough, screenshot 37](image-37.png){: width="889" height="133" }
 
-![alt text](image-36.png)
+![nt authority\network service to nt authority\system - Induction walkthrough, screenshot 38](image-36.png){: width="953" height="330" }
 
 Crafting malicious payload for Printspoofer to run and provide us the reverse shell.
 
-![alt text](image-38.png)
+![nt authority\network service to nt authority\system - Induction walkthrough, screenshot 39](image-38.png){: width="895" height="162" }
 
-![alt text](image-39.png)
+![nt authority\network service to nt authority\system - Induction walkthrough, screenshot 40](image-39.png){: width="949" height="370" }
 
 Starting Penelope on port 4445
 
-![alt text](image-40.png)
+![nt authority\network service to nt authority\system - Induction walkthrough, screenshot 41](image-40.png){: width="947" height="210" }
 
-![alt text](image-41.png)
+![nt authority\network service to nt authority\system - Induction walkthrough, screenshot 42](image-41.png){: width="447" height="126" }
 
 Shell as `Nt.Authority\system`
 
-![alt text](image-42.png)
+![nt authority\network service to nt authority\system - Induction walkthrough, screenshot 43](image-42.png){: width="946" height="350" }
 
-![alt text](image-43.png)
+![nt authority\network service to nt authority\system - Induction walkthrough, screenshot 44](image-43.png){: width="805" height="366" }
