@@ -22,23 +22,49 @@ render_with_liquid: false
 
 | IP          | Domain               |
 | ----------- | -------------------- |
-| 10.1.243.164 | nexus.sern.local  |
-| 10.1.129.178  | DC2.sern.local |
-| 10.1.169.157 | DC01.sern.local      |
+| 10.1.243.164 | nexus.dismay.hsm  |
+| 10.1.129.178  | DC2.dismay.hsm |
+| 10.1.169.157 | DC1.dismay.hsm      |
 
 ## Machine Specific Summary
 
 * [ ] Nmap the target
-   * [ ] 
-* [ ] Enumeration
+   * [ ] 10.1.243.164
+   * [ ] 10.1.129.178
+   * [ ] 10.1.169.157
+* [ ] Enumeration (Nexus) - 10.1.243.164
     * [ ] HTTP
-        * [ ] WHAT YOU FOUND ON THE WEBSITE.
+        * [ ] Found Nothing. Just a running IIS Web Server that didn't discloses anything.
     * [ ] SMB
-        * [ ] WHAT YOU FOUND ON SMB.
+        * [ ] Here we found a share which we have reqad access, found nothing in there.
+    * [ ] RDP
+        * [ ] Found `xiao.ge` user access over RDP we access it via `xfreerdp3`.
+        * [ ] There was a some files in the `Recycle Bin`, restored it. After analyzing it i exfilterated it by adding all the files in the `Share` where we have `READ` access. With the help of `smbclient` downloaded all the data in kali linux.
+    * [ ] In the pdf files we found a password `Spring_temp_2026!`. Stored this password in the `pass.txt` file.
+    * [ ] We found 2 users - `Lee Kai` and `Marcus V`. Also there is path that shows the how username appears in windows `v.marcus`
 * [ ] Initial Access
-    * [ ] HOW YOU GOT THE FIRST SHELL.
-* [ ] Privilege Escalation
-    * [ ] HOW YOU GOT ADMINISTRATOR OR ROOT.
+    * [ ] In the Nexus workstation - a 7z file which turns out to be encrypted.
+        * [ ] Used 7z2john to get hash. Used rockyou.txt failed
+        * [ ] Used the `pass.txt`. found the password of the zip file.
+    * [ ] In the zip file we found 2 users and one password. user found `guy.rookie`.
+    * [ ] Found `guy.rookie` password.
+    * [ ] With `guy.rookie` credentials i exfilteration bloodhound data to local machine.
+        * [ ] Here `Guy.Rookie` has `ForcePasswordChange` rights over `Jena.Yamazaki`.
+            * [ ] Change the password of `Jena.Yamazaki`.
+        * [ ] Here `Jena.Yamazaki` has `GenericAll` rights over `Mike.Silver`.
+            * [ ] Targetted Kerberoasting - Failed
+            * [ ] Force Password Change - Success
+                * [ ] Change the password of `Mike.Silver`.
+    * [ ] Found Certificate Attacks
+        * [ ] Server is vulnerable to ESC8 Certificate Attack.
+            * [ ] Starting `impacket-ntlmrelayx` Relay server.
+            * [ ] Initiated `Petitpotem` to grab `auth.pfx` file.
+        * [ ] `dc1$` creds found
+        * [ ] Ldap shell using `certipy-ad`
+        * [ ] Bloodhound reveals secrets dumps is possile.
+            * [ ] Ran Secrets dumps via `Impacket-SecretDumps`.
+    * [ ] `Evil-winrm` Administrator in DC1 and DC2.
+        * [ ] Found root.txt and user.txt
 
 ---
 
@@ -1023,7 +1049,7 @@ DC1
 
 Server is vulnerable to ESC8 Certificate Attack.
 
-For reference ![ESC8 Certificate Attack](https://www.hackingarticles.in/adcs-esc8-ntlm-relay-to-ad-cs-http-endpoints/)
+For reference ![ESC8 Certificate Attack]ESC8 Exploitation(https://www.hackingarticles.in/adcs-esc8-ntlm-relay-to-ad-cs-http-endpoints/)
 
 ```certipy-ad find -u 'mike.silver@dismay.hsm' -p newP@ssword2022 -dc-ip 10.1.169.157 -vulnerable -enabled```
 
@@ -1031,7 +1057,7 @@ For reference ![ESC8 Certificate Attack](https://www.hackingarticles.in/adcs-esc
 
 ![alt text](image-51.png)
 
-#### Starting Certipy Relay
+#### Starting Relay via `impacket-ntlmrelayx` 
 
 ```impacket-ntlmrelayx -t http://10.1.129.178/certsrv/certfnsh.asp -smb2support --adcs --template DomainController```
 
