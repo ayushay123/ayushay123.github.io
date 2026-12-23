@@ -796,6 +796,7 @@ Read data files from: /usr/share/nmap
 OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
 # Nmap done at Mon Dec 21 13:41:30 2026 -- 1 IP address (1 host up) scanned in 114.61 seconds
 ```
+## Initial Access and Privilege Escalation (Nexus to DC1)
 
 #### Nexus HTTP
 
