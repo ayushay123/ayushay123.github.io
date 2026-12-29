@@ -2,7 +2,7 @@
 title: StellarComms Walkthrough
 description: "StellarComms lab walkthrough: FTP default credentials, Bloodhound ACL abuse (WriteOwner, WriteDACL), gMSA password read and secretsdump to reach Administrator."
 date: 2026-12-18 00:00:00 +0000
-categories: [Active Directory, Windows Hacking]
+categories: [HackSmarter]
 tags: [AD, Windows, Credential Harvesting, Password Spraying, Stellar Logs]
 media_subpath: /assets/img/stellercomms-walkthrough/
 render_with_liquid: false

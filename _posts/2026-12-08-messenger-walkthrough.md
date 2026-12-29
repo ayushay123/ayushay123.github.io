@@ -2,8 +2,8 @@
 title: Messenger Walkthrough - Hacksmarter
 description: "Messenger Hacksmarter walkthrough: Bloodhound, password spraying, SAM/SYSTEM dumping, ligolo pivoting and DCSync to reach admin on the domain controller."
 date: 2026-12-08 00:00:00 +0000
-categories: [Active Directory]
-tags: [Windows, Privilege Escalation, DLL hijacking, Bloodhound]
+categories: [HackSmarter]
+tags: [Active Directory, Windows, Privilege Escalation, DLL hijacking, Bloodhound]
 media_subpath: /assets/img/messenger-walkthrough/
 render_with_liquid: false
 ---

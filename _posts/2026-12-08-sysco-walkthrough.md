@@ -2,8 +2,8 @@
 title: Sysco Walkthrough - Hacksmarter
 description: "Sysco Hacksmarter walkthrough: AS-REP roasting, Roundcube, evil-winrm and GPO abuse with pygpoabuse to dump the administrator NTLM hash."
 date: 2026-12-08 00:00:00 +0000
-categories: [Active Directory]
-tags: [Windows, Privilege Escalation, DLL hijacking, Bloodhound]
+categories: [HackSmarter]
+tags: [Active Directory, Windows, Privilege Escalation, DLL hijacking, Bloodhound]
 media_subpath: /assets/img/sysco-walkthrough/
 render_with_liquid: false
 ---

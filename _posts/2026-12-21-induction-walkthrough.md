@@ -2,8 +2,8 @@
 title: Induction Walkthrough
 description: "Induction lab walkthrough: anonymous SMB share, LFI in the log viewer, credentials from backup.ps1 for a reverse shell, then DLL hijacking on tapisrv and PrintSpoofer to SYSTEM."
 date: 2026-12-21 00:00:00 +0000
-categories: [Windows Hacking]
-tags: [Web Enumeration, Windows, Credential Harvesting, Password Spraying, Privilege Escalation]
+categories: [HackSmarter]
+tags: [Windows, Web Enumeration, Windows, Credential Harvesting, Password Spraying, Privilege Escalation]
 media_subpath: /assets/img/induction-walkthrough/
 render_with_liquid: false
 ---
