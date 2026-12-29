@@ -24,7 +24,7 @@ render_with_liquid: false
 | ----------- | -------------------- |
 | 10.1.243.164 | nexus.dismay.hsm  |
 | 10.1.129.178  | DC2.dismay.hsm |
-| 10.1.169.157 | DC1.dismay.hsm      |
+| 10.1.169.157 | DC1.dismay.hsm  |
 
 ## Machine Specific Summary
 
