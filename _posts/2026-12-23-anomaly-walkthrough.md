@@ -2,8 +2,8 @@
 title: Anomaly Walkthrough
 description: "Anomaly lab walkthrough: Anomaly is a Medium-difficulty Active Directory challenge lab on Hack Smarter focused on pivoting from a Linux web server to full domain compromise on an AD environment"
 date: 2026-12-26 17:25:00 +0000
-categories: [Active Directory, Windows Hacking]
-tags: []
+categories: [HackSmarter]
+tags: [Active Directory, Windows, Linux, Credentials Harvesting, Cloud]
 media_subpath: /assets/img/anomaly-walkthrough/
 render_with_liquid: false
 ---
