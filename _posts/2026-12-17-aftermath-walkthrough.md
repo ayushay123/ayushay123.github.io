@@ -2,7 +2,7 @@
 title: Aftermath Walkthrough - Hacksmarter
 description: "Aftermath Hacksmarter walkthrough (Linux): SMTP user enumeration, a Roundcube exploit for a www-data shell, then root through sudo apt-get."
 date: 2026-12-17 07:46:00 +0530
-categories: [Linux]
+categories: [HackSmarter]
 tags: [Linux, Linux Privilege Escalation, Credential Harvesting]
 media_subpath: /assets/img/aftermath-walkthrough/
 render_with_liquid: false
