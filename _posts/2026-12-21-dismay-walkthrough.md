@@ -1,9 +1,9 @@
 ---
 title: Dismay Walkthrough
-description: "Dismay lab walkthrough"
+description: "Dismay lab walkthrough: Dismay is a Medium difficulty multi-machine Windows Active Directory challenge from HackSmarter spanning three hosts — two Domain Controllers and a WSUS server."
 date: 2026-12-21 12:00:00 +0000
 categories: [Active Directory, Windows Hacking, ]
-tags: [Web Enumeration, Windows, Credential Harvesting, Password Spraying, Lateral Movement]
+tags: [Active Directory, Chaining, Windows, Credential Harvesting, Password Spraying, Lateral Movement, ESC8, Certificate Attacks]
 media_subpath: /assets/img/dismay-walkthrough/
 render_with_liquid: false
 ---

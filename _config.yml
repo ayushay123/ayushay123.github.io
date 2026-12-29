@@ -213,6 +213,10 @@ defaults:
     values:
       layout: page
       permalink: /:title/
+  - scope:
+      path: google2f1831ce4582ba4f.html # Google Search Console ownership file
+    values:
+      sitemap: false
 
 sass:
   style: compressed
