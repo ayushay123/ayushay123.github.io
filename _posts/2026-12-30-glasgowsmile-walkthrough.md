@@ -8,10 +8,6 @@ media_subpath: /assets/img/shadow_credentials-walkthrough/
 render_with_liquid: false
 ---
 
-## Machine Specific Checklist
-
----
-
 ## Enumeration
 ### Nmap Output
 
