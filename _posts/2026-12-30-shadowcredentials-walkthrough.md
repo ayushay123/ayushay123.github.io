@@ -3,7 +3,7 @@ title: Shadow Credentials Walkthrough
 description: "Shadow Credentials lab walkthrough:"
 date: 2026-12-30 12:46:00 +0000
 categories: [HackSmarter]
-tags: [Linux, Joomla, ]
+tags: [ADCS, Shadow Credential Attack, DCSync]
 media_subpath: /assets/img/shadow_credentials-walkthrough/
 render_with_liquid: false
 ---
